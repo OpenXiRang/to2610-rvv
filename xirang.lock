@@ -1,0 +1,11 @@
+xirang-lock: 1
+top: to2610-rvv
+packages:
+- name: to2610-rvv
+  version: 0.1.0
+  kind: ip
+  source:
+    path: to2610-rvv
+  digest: sha256:68f104641ffc3c695ea2871484613741
+  rtl_order:
+  - rtl/to2610_rvv.sv

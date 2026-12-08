@@ -1,0 +1,64 @@
+name: to2610-rvv
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: sv
+identity:
+  slug: to2610-rvv
+  display_name: RV64 + RVV 1.0 vector shuttle
+  category: soc
+  subcategories:
+  - riscv
+  - vector
+  maturity: simulated
+  summary: RV64 + RVV 1.0 (VLEN=128) Saturn-class vector compute shuttle with AXI4 bridge and MPC-Frame pad ring.
+contract:
+  version: 1
+  ctrl:
+    shape: none
+    aw: 32
+    dw: 32
+emit:
+- kind: foreign
+  lang: sv
+  top: to2610_rvv
+  rtl:
+  - rtl/to2610_rvv.sv
+  clock:
+    port: clk
+  reset:
+    port: rst_n
+    active: low
+    sync: false
+  ports:
+  - endpoint: ctrl_gpio
+    kind: physical
+    type: RvvShuttleIO
+    map:
+      done_o: done_o
+      err_o: err_o
+      uart_tx_o: uart_tx_o
+asic:
+  top: to2610_rvv
+  frame: mpc
+  mhz: 50
+  flow: syn_sta
+  pads:
+  - ext_wr_en
+  - ext_addr
+  - ext_wdata
+  - ext_rdata
+  - done_o
+  - err_o
+  - uart_tx_o
+tasks:
+  rvv:
+    desc: Run Verilator RV64 + RVV 1.0 vector instruction verification
+    run: bash htest/rvv.sh {{out}}
+    timeout: 600
+test:
+  upstream:
+  - { name: rvv, task: rvv, timeout: 600 }
+targets:
+  foreign:
+    driver: foreign
